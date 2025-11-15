@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  html,body{margin:0;padding:0;background:transparent;overflow:hidden;font-family: "Segoe UI", Roboto, Arial, sans-serif;}
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px;}
+  .date-box{
+    background: rgba(255,255,255,0.95);
+    padding:6px 10px;
+    border-radius:4px;
+    font-size:18px;
+    color:#111;
+    box-shadow:0 1px 0 rgba(0,0,0,0.08);
+    line-height:1;
+  }
+  .time-box{
+    background:#ffffff;
+    padding:8px 12px;
+    border-radius:4px;
+    font-weight:700;
+    display:inline-block;
+    font-size:56px;
+    letter-spacing:1px;
+    color:#000;
+    box-shadow:0 4px 12px rgba(0,0,0,0.12);
+  }
+
+  /* responsive: nếu muốn nhỏ hơn - giảm font */
+  @media (max-width:420px){
+    .date-box{font-size:14px;}
+    .time-box{font-size:40px;padding:6px 10px;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="date-box" id="dateText">—</div>
+    <div class="time-box" id="timeText">--:--:--</div>
+  </div>
+
+<script>
+(function(){
+  // Hàm định dạng ngày tiếng Việt: "thứ bảy, 15 tháng 11 năm 2025"
+  function vietnameseDate(date){
+    const weekdayMap = ["chủ nhật","thứ hai","thứ ba","thứ tư","thứ năm","thứ sáu","thứ bảy"];
+    const wd = weekdayMap[date.getDay()];
+    const day = date.getDate();
+    const month = date.getMonth() + 1;
+    const year = date.getFullYear();
+    return wd + ", " + day + " tháng " + month + " năm " + year;
+  }
+
+  function pad(n){ return n<10? "0"+n : ""+n; }
+
+  function update(){
+    const now = new Date();
+    // Giờ theo múi giờ của máy
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+    document.getElementById('timeText').textContent = pad(h) + ":" + pad(m) + ":" + pad(s);
+    document.getElementById('dateText').textContent = vietnameseDate(now);
+  }
+
+  update();
+  setInterval(update, 1000);
+})();
+</script>
+</body>
+</html>
